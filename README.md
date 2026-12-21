@@ -1,5 +1,7 @@
 # 扫雷 · MinesweeperGame
 
+简体中文 | [English](#english-introduction)
+
 > 一款用 Kotlin + Jetpack Compose 编写的原生 Android 扫雷游戏：经典规则、四档难度、无尽模式水桶救援、多语言与自动签名发布。
 
 ![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white)
@@ -123,6 +125,60 @@ gradle -p SaoleiApp :app:assembleRelease
   6. 推送 `v*` 标签时自动发布 GitHub Release 并附带 APK
 
 
+## English Introduction
+
+**MinesweeperGame** is a fully offline, native Android Minesweeper game written in **Kotlin + Jetpack Compose**. It keeps the classic Minesweeper rules while adding larger boards, polished animations, sound effects, automatic saving, and a modern minimalist interface. The app supports phones, tablets, and landscape layouts, and follows the system language automatically.
+
+### Highlights
+
+- **Classic + Endless modes**: four difficulty levels, including a huge 2000 × 1000 Endless board with drag & zoom.
+- **Bucket rescue in Endless mode**: after triggering a mine, a short fuse starts; drag the bucket onto the burning tile to extinguish it and continue.
+- **Fair first click**: the first tile you open is always safe.
+- **Quality-of-life features**: automatic flood fill, chord support, flag/question marks, auto-save, statistics, and weak-mine display after failure.
+- **Rich feedback**: tile-breaking, explosion, victory wave, and confetti animations, plus sound effects, relaxed background music, and haptic feedback.
+- **9 languages**: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Español, Français, and Русский.
+- **Automated signed builds**: GitHub Actions builds and publishes a signed release APK when a `v*` tag is pushed.
+
+### Game Modes
+
+| Mode | Board | Mines | Notes |
+| --- | --- | --- | --- |
+| Beginner | 5 × 5 | 4 | Quick start |
+| Intermediate | 10 × 10 | 25 | Classic experience |
+| Expert | 30 × 16 | 80 | Large-board challenge |
+| Endless | 2000 × 1000 | 450,000 | Drag / zoom; use the bucket to rescue a triggered tile |
+
+### Download & Install
+
+Download the latest signed APK from [Releases](https://github.com/yarbtu/MinesweeperGame/releases/latest).
+
+- Package: `com.saolei.app`
+- Minimum Android version: Android 8.0 (API 24)
+- Target SDK: 35
+
+### Build from Source
+
+Open the `SaoleiApp` folder in Android Studio (Ladybug / 2024.2 or newer), or unzip `SaoleiApp.zip` first. For command-line builds, you need JDK 17, Android SDK 35, and Gradle 8.9:
+
+```bash
+# Debug
+gradle -p SaoleiApp :app:assembleDebug
+
+# Release (configure signing environment variables first)
+KEYSTORE_FILE=/path/to/keystore \
+KEYSTORE_PASSWORD=your_store_password \
+KEY_ALIAS=your_key_alias \
+KEY_PASSWORD=your_key_password \
+gradle -p SaoleiApp :app:assembleRelease
+```
+
+The release workflow is defined in [`.github/workflows/android-release.yml`](.github/workflows/android-release.yml). It runs on pushes to `main`, `v*` tags, and manual `workflow_dispatch`.
+
+### Tech Stack
+
+Kotlin · Jetpack Compose · Canvas · SharedPreferences · SoundPool / MediaPlayer · Gradle 8.9 · Android SDK 35
+
 ## 📄 License
 
 本项目基于 [Apache-2.0](LICENSE) 许可证开源。
+This project is licensed under the [Apache-2.0](LICENSE) license.
